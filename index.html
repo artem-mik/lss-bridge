@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LSS Bridge</title>
+<style>body{margin:12vh auto;padding:24px;max-width:34rem;background:#11201f;color:#eee;font:18px/1.6 system-ui}h1{color:#8edfc3}button{padding:12px;border-radius:8px;font:inherit;cursor:pointer}</style>
+<h1>LSS Bridge</h1>
+<p id="msg">Страница возврата из Long Story Short для локального помощника. Начните подключение на своём компьютере.</p>
+<button hidden id="copy">Скопировать ответ для локальной программы</button>
+<script>
+const q=new URLSearchParams(location.search), button=document.querySelector('#copy'), message=document.querySelector('#msg');
+history.replaceState(null,'',location.pathname);
+if(q.has('error'))message.textContent="Доступ не выдан.";
+else if(q.get('code') && q.get('state')){
+ message.textContent='Скопируйте ответ и вставьте в локальную программу в течение минуты. Никому не отправляйте его.';
+ button.hidden=false;
+ button.onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify({code:q.get('code'),state:q.get('state')})); button.hidden=true;message.textContent='Скопировано. Вернитесь в локальную программу.'}
+}
+</script></html>
